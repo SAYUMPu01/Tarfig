@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="th"><head><meta charset="utf-8">
+<title>เพื่อนขับ ไม่หลับใน</title>
+<meta name="claude:search" content="แอปเช็กความตื่นตัวระหว่างขับรถทางไกล ส่งเสียงถามเป็นระยะให้แตะจอตอบ ถ้าไม่ตอบจะปลุกดังขึ้น เตือนพัก จับเวลางีบ วางแผนจุดพัก และวัดความเร็วกับระยะทางด้วย GPS หน้าตาเป็นป้ายทางหลวงสีเขียวบนพื้นสีถนน Drowsy driving alert, anti-sleep alarm, road trip rest timer.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@500;600&family=Sarabun:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#1d201f;--panel:#2a2e2c;--ink:#f6f6ef;--dim:#bdc3bd;--green:#00664a;--yel:#ffcb1f;--red:#d3261b}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Sarabun,sans-serif;overflow-x:clip}
+h1,h2,button,.num{font-family:Kanit,sans-serif;font-weight:600;line-height:1.25;margin:0}
+p{margin:0}
+.w{max-width:680px;margin:auto;padding:24px 16px}
+button{font-size:20px;min-height:56px;border:0;border-radius:12px;padding:12px 18px;color:var(--ink);background:#444a47;cursor:pointer}
+button:disabled{opacity:.45}
+:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.go{background:var(--yel);color:#1b1b12;width:100%;font-size:24px;min-height:68px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<main id="setup">
+<style>
+.top{position:relative;height:300px;overflow:hidden;background:#101b2b}
+.top svg{position:absolute;inset:0;width:100%;height:100%}
+.sign{position:absolute;left:50%;top:26px;transform:translateX(-50%);width:min(88%,430px);background:var(--green);border:3px solid #fff;border-radius:12px;padding:12px 18px;outline:4px solid var(--green)}
+.sign h1{font-size:34px}
+.warn{background:var(--red)}.warn .w{padding-block:16px}
+fieldset{border:0;padding:0;margin:0 0 22px}legend,label{font-weight:600;padding:0;margin-bottom:8px;display:block}
+.opt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.opt label{margin:0}.opt input{position:absolute;opacity:0}
+.opt span{display:grid;place-items:center;min-height:52px;background:var(--panel);border:2px solid #525955;border-radius:10px;text-align:center}
+.opt input:checked+span{border-color:var(--yel);background:#474019}.opt input:focus-visible+span{outline:3px solid #fff}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:16px}
+.two label{font-size:16px}.two input,.two select{width:100%;min-height:52px;font:18px Sarabun,sans-serif;background:var(--panel);color:var(--ink);border:2px solid #525955;border-radius:10px;padding:0 12px}
+#plan{list-style:none;margin:0;padding:0}
+#plan li{display:grid;grid-template-columns:118px minmax(0,1fr);gap:12px;padding:10px 0;border-top:1px solid #454b48}
+#plan .bad{color:var(--yel);display:block}
+.band{background:var(--panel)}h2{font-size:26px;margin-bottom:12px}
+.band ul{margin:0;padding-left:22px}.band li{margin-bottom:8px}
+#short{background:var(--red);border-radius:12px;padding:14px 16px;margin-bottom:20px}
+.tel{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;text-align:center;font-size:15px}.tel a{color:var(--yel);font:600 30px Kanit,sans-serif;text-decoration:none;display:block}
+</style>
+<header class="top">
+<svg viewBox="0 0 700 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><defs><linearGradient id="g" x2="0" y2="1"><stop stop-color="#0f1a2c"/><stop offset="1" stop-color="#40546a"/></linearGradient></defs><rect width="700" height="300" fill="url(#g)"/><path d="M0 205Q90 140 180 180T360 160T540 172T700 150V300H0Z" fill="#2b3d4a"/><path d="M0 222Q130 180 260 212T500 200T700 208V300H0Z" fill="#1b2b2c"/><path d="M335 208H365L560 300H140Z" fill="#2f3331"/><path d="M335 208L140 300H156L338 208ZM365 208L560 300H544L362 208Z" fill="#f6f6ef"/><path d="M349 212H351L352 226H348ZM347 234H353L355 256H345ZM344 266H356L360 300H340Z" fill="#ffcb1f"/><path d="M193 120h7v115h-7zM500 120h7v115h-7z" fill="#8b9592"/></svg>
+<div class="sign"><h1>ชลบุรี ไป น่าน</h1><p>เพื่อนขับที่คอยเช็กว่าคุณยังตื่น</p></div>
+</header>
+<section class="warn"><div class="w"><strong>แอปนี้ป้องกันหลับในไม่ได้</strong> เสียงปลุกอาจมาช้าไปเพียงไม่กี่วินาที ถ้าเริ่มง่วง ให้จอดในที่ปลอดภัยแล้วงีบทันที</div></section>
+<section class="w">
+<fieldset><legend>เมื่อคืนนอนมากี่ชั่วโมง</legend><div class="opt"><label><input type="radio" name="sleep" id="s1" value="1"><span>ต่ำกว่า 6</span></label><label><input type="radio" name="sleep" id="s2" value="2" checked><span>6 ถึง 7</span></label><label><input type="radio" name="sleep" id="s3" value="3"><span>7 ขึ้นไป</span></label></div></fieldset>
+<p id="short" hidden><strong>นอนน้อยเกินไปสำหรับทางไกลขนาดนี้</strong> ควรนอนก่อนแล้วค่อยออก หรือให้คนอื่นขับ ถ้าใช้แอป จะเช็กทุกประมาณ 3 นาที</p>
+<fieldset><legend>เช็กว่ายังตื่นทุกกี่นาที</legend><div class="opt"><label><input type="radio" name="every" id="e3" value="3"><span>3 นาที</span></label><label><input type="radio" name="every" id="e5" value="5" checked><span>5 นาที</span></label><label><input type="radio" name="every" id="e10" value="10"><span>10 นาที</span></label></div></fieldset>
+<fieldset><legend>เตือนจอดพักทุก</legend><div class="opt"><label><input type="radio" name="rest" id="r60" value="60"><span>1 ชม.</span></label><label><input type="radio" name="rest" id="r90" value="90"><span>1 ชม. 30 น.</span></label><label><input type="radio" name="rest" id="r120" value="120" checked><span>2 ชม.</span></label></div></fieldset>
+<div class="two"><div><label for="odo">เลขไมล์ตอนออก</label><input type="number" inputmode="numeric" min="0" id="odo" placeholder="ดูที่หน้าปัดรถ"></div><div><label for="dist">ระยะทางรวม (กม.)</label><input type="number" inputmode="numeric" min="1" id="dist" value="750"></div></div>
+<p style="margin:-6px 0 18px;font-size:15px;color:var(--dim)">750 กม. เป็นค่าโดยประมาณ แก้ตามแอปแผนที่ได้ เลขไมล์ไม่กรอกก็ได้ แอปจะวัดด้วย GPS ตำแหน่งไม่ถูกส่งออกจากเครื่อง</p>
+<button id="test" style="width:100%;margin-bottom:12px">ลองเสียงปลุกดังสุด</button>
+<p id="testmsg" style="margin-bottom:16px;color:var(--dim)">เร่งเสียงมือถือให้สุด แล้วลองฟังก่อนออกรถ</p>
+<button class="go" id="start">เริ่มขับ</button>
+</section>
+<section class="band"><div class="w"><h2>แผนพักระหว่างทาง</h2>
+<div class="two"><div><label for="dep">เวลาออกรถ</label><input type="time" id="dep"></div><div><label for="hrs">เวลาขับรวม</label><select id="hrs"><option value="10">10 ชั่วโมง</option><option value="11" selected>11 ชั่วโมง</option><option value="12">12 ชั่วโมง</option></select></div></div>
+<ol id="plan"></ol><p style="font-size:15px;color:var(--dim)">คิดพักครั้งละ 30 นาที เวลาจริงขึ้นกับสภาพจราจร</p></div></section>
+<section class="w"><h2>ก่อนออกรถ</h2><ul style="padding-left:22px;margin:0">
+<li>ยึดมือถือกับที่วางในระยะเอื้อมถึง ไม่ถือไว้ในมือ และเสียบสายชาร์จ</li>
+<li>เปิดหน้านี้ค้างไว้ ถ้าสลับไปแอปแผนที่หรือจอดับ การเตือนอาจหยุด ใช้มือถืออีกเครื่องเปิดแผนที่</li>
+<li>ตั้งล็อกหน้าจออัตโนมัติเป็น “ไม่เลย” ระหว่างเดินทาง</li>
+<li>เลี่ยงแอลกอฮอล์และยาที่ทำให้ง่วง เช่น ยาแก้แพ้ ยาลดน้ำมูกบางชนิด</li>
+<li>ถ้ามีคนไปด้วย ผลัดกันขับ หรือให้เขาคอยชวนคุยและดูอาการ</li></ul></section>
+<section class="band"><div class="w"><h2>จอดทันทีเมื่อมีอาการเหล่านี้</h2><ul><li>หาวถี่ ตาปรือ หรือศีรษะเริ่มตก</li><li>จำทางช่วงที่เพิ่งผ่านมาไม่ได้</li><li>รถเบี่ยงออกนอกเลน หรือเลยป้ายเลยทางแยก</li></ul><p style="margin:12px 0 22px">เปิดเพลงดังหรือเปิดกระจกไม่ได้แก้ความง่วง กาแฟช่วยได้ชั่วคราวและใช้เวลาราว 30 นาทีกว่าจะออกฤทธิ์</p>
+<div class="tel"><div><a href="tel:1193">1193</a>ตำรวจทางหลวง</div><div><a href="tel:1669">1669</a>เจ็บป่วยฉุกเฉิน</div><div><a href="tel:1586">1586</a>กรมทางหลวง</div></div></div></section>
+</main>
+
+<style>
+.full{position:fixed;inset:0;display:flex;flex-direction:column;background:#0c0e0d;z-index:5;padding:10px;gap:10px;overflow:auto}
+#tap{flex:1;min-height:250px;background:#151918;border-radius:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;width:100%;font-weight:500}
+#big{font-size:clamp(44px,15vw,96px);line-height:1.15}#sub{font-size:22px;color:var(--dim)}
+.ask #tap{background:var(--yel);color:#17170f}.ask #sub{color:#17170f}
+.alarm #tap{background:var(--red);color:#fff;animation:fl 1.2s steps(2,jump-none) infinite}.alarm #sub{color:#fff}
+@keyframes fl{to{background:#fff;color:#8e130b}}
+.must{background:var(--red)}
+.row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.row button{min-height:84px;font-size:23px}
+.st{display:flex;justify-content:space-between;gap:12px;padding:4px 8px;color:var(--dim);font-size:16px}
+.note{background:var(--red);color:#fff;border-radius:12px;padding:10px 14px;font-weight:600}
+#restv{align-items:center;text-align:center;justify-content:safe center;padding:24px 16px}
+#restv>*{width:100%;max-width:520px}#restv h2{font-size:32px;margin:0}
+#trip{background:var(--panel);border-radius:12px;padding:14px}#trip .two{margin-bottom:10px}#kmsg{font-size:16px;color:var(--dim)}
+.kms{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.kms b{display:block;font:600 30px/1.2 Kanit,sans-serif;color:var(--yel)}.kms span{font-size:14px}#live{text-align:center}#live b{font-size:36px}
+#clock{font-size:clamp(64px,22vw,110px)}
+</style>
+<section id="drive" class="full" hidden>
+<div class="st"><span id="tot"></span><span id="left"></span></div>
+<div class="kms" id="live"><div><b id="spd">--</b><span>กม./ชม.</span></div><div><b id="gkm">0.0</b><span>ไปแล้ว กม.</span></div><div><b id="gleft">--</b><span>เหลือ กม.</span></div></div>
+<div id="msg" class="note" hidden role="alert"></div>
+<button id="tap"><span id="big">กำลังขับ</span><span id="sub"></span></button>
+<div class="row"><button id="sleepy" style="background:var(--red)">ฉันง่วง</button><button id="park" style="background:var(--green)">จอดรถแล้ว</button></div>
+</section>
+
+<section id="restv" class="full" hidden>
+<h2 id="rt"></h2><p id="rp"></p><div id="clock" class="num" role="timer"></div>
+<div id="trip"><div class="two"><div><label for="odoA">ไมล์ตอนออก</label><input type="number" inputmode="numeric" min="0" id="odoA"></div><div><label for="odoB">ไมล์ตอนนี้</label><input type="number" inputmode="numeric" min="0" id="odoB"></div></div><div id="kms" class="kms"></div><p id="kmsg" role="status"></p></div>
+<button id="nap" class="go">งีบ 20 นาที</button>
+<button id="brk">พักยืดเส้น 15 นาที</button>
+<button id="ok" class="go">ตื่นแล้ว ปิดเสียง</button>
+<button id="cont" style="background:var(--green)">ตื่นเต็มที่แล้ว ขับต่อ</button>
+<button id="swap">เปลี่ยนคนขับแล้ว ขับต่อ</button>
+<button id="end">จบการเดินทาง</button>
+</section>
+
+<script>{
+const $=i=>document.getElementById(i),M=60000,now=()=>Date.now();
+const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch{return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
+const val=n=>+document.querySelector(`input[name=${n}]:checked`).value;
+const dur=ms=>{const m=Math.max(0,Math.floor(ms/M)),h=Math.floor(m/60);return (h?h+' ชม. ':'')+m%60+' น.'};
+const ms2=ms=>{const s=Math.max(0,Math.ceil(ms/1000));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+const danger=h=>h<6||(h>=14&&h<16);
+
+// เสียง: สร้างไฟล์ WAV ในหน้า [ความถี่, วินาที]
+const wav=(notes,amp,hard)=>{const R=22050,n=notes.reduce((a,x)=>a+Math.round(x[1]*R),0),b=new DataView(new ArrayBuffer(44+n*2));
+ const s=(o,t)=>[...t].forEach((c,i)=>b.setUint8(o+i,c.charCodeAt(0)));
+ s(0,'RIFF');b.setUint32(4,36+n*2,true);s(8,'WAVEfmt ');b.setUint32(16,16,true);b.setUint16(20,1,true);b.setUint16(22,1,true);b.setUint32(24,R,true);b.setUint32(28,R*2,true);b.setUint16(32,2,true);b.setUint16(34,16,true);s(36,'data');b.setUint32(40,n*2,true);
+ let o=44;for(const [f,d] of notes){const c=Math.round(d*R);for(let i=0;i<c;i++){let v=f?Math.sin(2*Math.PI*f*i/R):0;if(hard)v=Math.max(-1,Math.min(1,v*4));b.setInt16(o,v*amp*Math.min(1,i/200,(c-i)/200)*32000,true);o+=2}}
+ return URL.createObjectURL(new Blob([b],{type:'audio/wav'}))};
+const SND={chime:wav([[880,.18],[0,.06],[1175,.35],[0,.1]],.6),loud:wav([[1000,.2],[0,.1],[1000,.2],[0,.5]],.9,1),siren:wav([[900,.22],[1400,.22],[900,.22],[1400,.22]],1,1),rest:wav([[660,.3],[880,.3],[1100,.5],[0,.2],[660,.3],[880,.3],[1100,.5]],.8)};
+const au=new Audio();let playing='',bad=false;
+const play=(k,loop)=>{if(playing===k&&loop)return;playing=loop?k:'';au.loop=!!loop;au.src=SND[k];const p=au.play();if(p)p.then(()=>{bad=false}).catch(e=>{if(e.name!=='AbortError'){bad=true;playing=''}})};
+const hush=()=>{playing='';au.pause()};
+const buzz=p=>{try{navigator.vibrate?.(p)}catch{}};
+
+let lock=null,lockOK=true;
+const awake=async()=>{if(lock)return;try{lock=await navigator.wakeLock.request('screen');lockOK=true;lock.addEventListener('release',()=>{lock=null})}catch{lockOK=false}};
+
+let S=null,wid=null,pt=null,spd=null,seen=0,gerr='รอสัญญาณ GPS',ksave=0;
+const hav=(a,b)=>{const q=Math.PI/180,x=Math.sin((b.la-a.la)*q/2),y=Math.sin((b.lo-a.lo)*q/2);return 12742*Math.asin(Math.sqrt(x*x+Math.cos(a.la*q)*Math.cos(b.la*q)*y*y))};
+const onPos=p=>{if(S?.mode!=='drive')return;const c=p.coords,n={la:c.latitude,lo:c.longitude,t:p.timestamp};
+ if(c.accuracy>60){gerr='สัญญาณ GPS อ่อน';return}
+ gerr='';seen=now();if(c.speed!=null&&c.speed>=0)spd=c.speed*3.6;
+ if(!pt){pt=n;return}
+ const d=hav(pt,n),h=(n.t-pt.t)/3600000;if(h<=0)return;
+ if(d/h>220){pt=n;return}
+ if(d*1000<Math.max(15,c.accuracy)){if(c.speed==null&&h*3600>8)spd=0;return}
+ if(c.speed==null)spd=d/h;S.km=(S.km||0)+d;pt=n;if(now()-ksave>10000){ksave=now();save()}};
+const gps=()=>{if(wid!=null)return;if(!navigator.geolocation||!isSecureContext){gerr='GPS ใช้ได้เฉพาะเมื่อเปิดผ่านเว็บ https';return}
+ wid=navigator.geolocation.watchPosition(onPos,e=>{gerr=e.code===1?'ยังไม่ได้อนุญาตตำแหน่ง เปิดสิทธิ์ในตั้งค่าตอนจอด':'หาสัญญาณ GPS ไม่เจอ';if(e.code===1)gpsOff()},{enableHighAccuracy:true,maximumAge:1000,timeout:30000})};
+const gpsOff=()=>{if(wid!=null)navigator.geolocation.clearWatch(wid);wid=null;pt=null;spd=null;seen=0};
+let last=now(),level=-1,gapMsg='';
+const save=()=>store.set('nodoze-trip',S);
+const plan=()=>{let m=S.must?1:S.every;if(!S.must&&danger(new Date().getHours()))m=Math.min(m,S.every/2);S.next=now()+m*M*(.8+Math.random()*.4);S.ask=0;level=-1};
+const drivenNow=()=>S.driven+(S.mode==='drive'?now()-S.leg:0);
+const drive=()=>{S.mode='drive';S.leg=now();S.must=0;S.slow=[];S.restRing=0;gapMsg='';last=now();plan();save();hush();play('chime');awake();gps();draw()};
+const must=()=>{S.must=1;plan();save();play('rest')};
+const parkIt=()=>{S.all=(S.all??S.driven)+now()-S.leg;S.driven=drivenNow();S.wasSleepy=S.must;S.mode='rest';S.phase='pick';S.until=0;hush();gpsOff();save();$('odoA').value=S.odo??'';$('odoB').value=S.odoB??'';kms();draw()};
+const kms=()=>{const a=+$('odoA').value,b=+$('odoB').value,has=$('odoA').value!==''&&$('odoB').value!=='';let c=[],t='';
+ const g=!has&&S.km>0;if(!has&&!g)t='กรอกเลขไมล์จากหน้าปัด เพื่อดูระยะทางและความเร็วเฉลี่ย';else if(!g&&b<a)t='ไมล์ตอนนี้ต้องไม่น้อยกว่าไมล์ตอนออก';
+ else{const d=g?S.km:b-a,h=(S.all??S.driven)/3600000,v=h>=1/12&&d>0?d/h:0,l=Math.max(0,(S.dist||750)-d);c=[[Math.round(d),'ไปแล้ว กม.'],[Math.round(l),'เหลือ กม.']];
+  if(v>200)t='ความเร็วเฉลี่ยสูงผิดปกติ ตรวจเลขไมล์อีกครั้ง';else if(v){c.push([Math.round(v),'เฉลี่ย กม./ชม.']);t=l?'ขับอีกประมาณ '+dur(l/v*3600000)+' ไม่รวมเวลาพัก'+(g?' (จาก GPS)':''):'ครบระยะทางที่ตั้งไว้แล้ว'}else t='ขับอย่างน้อย 5 นาทีจึงคำนวณความเร็วเฉลี่ยได้'}
+ $('kms').innerHTML=c.map(x=>`<div><b>${x[0]}</b><span>${x[1]}</span></div>`).join('');$('kmsg').textContent=t};
+for(const i of['odoA','odoB'])$(i).addEventListener('input',()=>{if(!S)return;S.odo=$('odoA').value;S.odoB=$('odoB').value;save();kms()});
+const phase=(p,m)=>{S.phase=p;S.until=now()+m*M;level=-1;play('chime');awake();save();draw()};
+
+const answer=()=>{if(!S?.ask)return;const t=now()-S.ask;hush();buzz(0);
+ S.slow=S.slow.filter(x=>now()-x<30*M);if(t>=7000)S.slow.push(now());
+ if(t>=15000||S.slow.length>1){if(!S.must){must();draw();return}}
+ plan();save();draw()};
+
+const draw=()=>{const m=S?S.mode:'setup';$('setup').hidden=m!=='setup';$('drive').hidden=m!=='drive';$('restv').hidden=m!=='rest';document.body.style.overflow=m==='setup'?'':'hidden';
+ if(m==='drive'){const t=S.ask?now()-S.ask:0,left=S.rest*M-(now()-S.leg),d=drivenNow();
+  $('drive').className='full'+(S.must?' must':'')+(S.ask?t>=15000?' alarm':' ask':'');
+  $('tot').textContent='ขับแล้ว '+dur(d);$('left').textContent=left>0?'พักในอีก '+dur(left):'ถึงเวลาพักแล้ว';
+  $('big').textContent=S.ask?(t>=15000?'ตื่น!':'แตะจอ'):S.must?'หาที่จอด':left<=0?'แวะพัก':'กำลังขับ';
+  $('sub').textContent=S.ask?'แตะตรงไหนก็ได้ในช่องนี้':S.must?'จอดที่ปั๊มหรือจุดพักที่ใกล้ที่สุด แล้วงีบ':left<=0?'ครบเวลาแล้ว จอดที่จุดพักถัดไป':'ได้ยินเสียงแล้วค่อยแตะ';
+  const ok=seen&&now()-seen<10000;$('spd').textContent=ok&&spd!=null?Math.round(spd):'--';$('gkm').textContent=(S.km||0).toFixed(1);$('gleft').textContent=Math.round(Math.max(0,(S.dist||750)-(S.km||0)));
+  const gw=gerr||(seen&&!ok?'สัญญาณ GPS หาย':'');
+  const w=bad?'เสียงไม่ทำงาน จอดแล้วแตะเริ่มใหม่':gapMsg||(d>=8*60*M?'ขับเกิน 8 ชั่วโมงแล้ว ควรเปลี่ยนคนขับหรือหาที่พักค้างคืน':gw?gw:!lockOK?'จออาจดับเอง ตั้งล็อกอัตโนมัติเป็น “ไม่เลย” ตอนจอด':'');
+  $('msg').hidden=!w;$('msg').textContent=w}
+ if(m==='rest'){const p=S.phase,l=S.until-now(),ring=p==='nap'&&l<=0,wait=(p==='nap')||(p==='wake'&&l>0)||(p==='pick'&&S.wasSleepy);
+  $('rt').textContent=p==='pick'?(S.wasSleepy?'จอดแล้ว งีบก่อนนะ':'จอดแล้ว พักสักหน่อย'):p==='nap'?(ring?'ครบเวลา ตื่นได้แล้ว':'นอนได้เลย เดี๋ยวปลุก'):p==='wake'?(l>0?'รอให้ตื่นเต็มที่ก่อน':'พร้อมขับหรือยัง'):l>0?'ลงไปเดินยืดเส้น':'ครบเวลาพักแล้ว';
+  $('rp').textContent=p==='pick'?'จอดในที่สว่างและมีคน ล็อกประตูรถ และเปิดกระจกหรือพัดลมให้อากาศถ่ายเท':p==='nap'?'อย่าปิดหน้านี้ เพื่อให้เสียงปลุกทำงาน และไม่ควรติดเครื่องนอนในรถที่ปิดสนิท':p==='wake'&&l>0?'เพิ่งตื่นจะยังมึนอยู่ ลุกเดิน ล้างหน้า ดื่มน้ำ':'ถ้ายังง่วงอยู่ ให้งีบต่อ อย่าเพิ่งขับ';
+  $('clock').hidden=p==='pick'||l<=0;$('clock').textContent=ms2(l);
+  $('trip').hidden=p==='nap';$('nap').hidden=p==='nap';$('nap').textContent=p==='wake'?'ยังง่วง งีบต่อ 20 นาที':'งีบ 20 นาที';$('brk').hidden=p!=='pick';$('ok').hidden=p!=='nap';$('ok').textContent=ring?'ตื่นแล้ว ปิดเสียง':'ตื่นก่อนเวลา';
+  $('cont').hidden=wait;$('swap').hidden=p==='nap';$('end').hidden=p==='nap'}};
+
+const tick=()=>{const n=now(),gap=n-last;last=n;if(!S||S.mode==='setup')return;
+ if(S.mode==='drive'){
+  if(gap>8000){gapMsg='การเตือนหยุดไป '+dur(gap)+' เพราะหน้านี้ถูกปิดหรือสลับแอป';if(!S.ask)S.next=n;awake()}
+  if(!S.ask&&n>=S.next){S.ask=n;level=-1}
+  if(S.ask){const t=n-S.ask,l=t>=15000?2:t>=7000?1:0;if(l!==level||(l&&!playing)){level=l;play(['chime','loud','siren'][l],l>0)}if(l===2)buzz([500,200])}
+  else if(n-S.leg>=S.rest*M&&n-(S.restRing||0)>5*M){S.restRing=n;play('rest');save()}
+ }else if(S.mode==='rest'&&S.until&&n>=S.until){
+  if(S.phase==='nap'){const o=n-S.until;play(o>15000?'siren':'loud',true);buzz([400,200])}
+  else if(level<0){level=0;play('rest')}}
+ draw()};
+setInterval(tick,250);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&S){awake();if(S.mode==='drive'){const k=pt;gpsOff();pt=k;gps()}tick()}});
+
+$('tap').onclick=answer;
+$('sleepy').onclick=()=>{must();draw()};
+$('park').onclick=parkIt;
+$('nap').onclick=()=>phase('nap',20);$('brk').onclick=()=>phase('brk',15);
+$('ok').onclick=()=>{buzz(0);phase('wake',15)};
+$('cont').onclick=drive;$('swap').onclick=()=>{S.driven=0;drive()};
+$('end').onclick=()=>{gpsOff();S=null;save();hush();lock?.release();draw();showPlan()};
+let tt;$('test').onclick=()=>{play('siren',true);buzz(500);clearTimeout(tt);tt=setTimeout(()=>{if(!S)hush();$('testmsg').textContent=bad?'เล่นเสียงไม่ได้ในหน้านี้ ลองเปิดลิงก์ในเบราว์เซอร์':'ถ้าไม่ได้ยินชัด ให้เร่งเสียง ปิดโหมดเงียบ และเช็กว่าเสียงไม่ได้ออกหูฟังหรือบลูทูธอื่น'},2500)};
+$('start').onclick=()=>{clearTimeout(tt);const low=val('sleep')===1;S={mode:'drive',driven:0,all:0,km:0,odo:$('odo').value,dist:+$('dist').value||750,every:low?3:val('every'),rest:val('rest')};drive()};
+
+// แผนพัก
+const showPlan=()=>{$('short').hidden=val('sleep')!==1;const [h,m]=($('dep').value||'06:00').split(':').map(Number),R=val('rest');let t=h*60+m,left=$('hrs').value*60,i=1,out='';
+ const f=x=>String(Math.floor(x/60)%24).padStart(2,'0')+':'+String(x%60).padStart(2,'0');
+ while(left>0){const d=Math.min(R,left),e=t+d;let bad=0;for(let x=t;x<e;x+=5)if(danger(Math.floor(x/60)%24))bad=1;left-=d;
+  out+=`<li><strong>${f(t)}–${f(e)}</strong><span>${left>0?'ขับ แล้วพักครั้งที่ '+i:'ขับช่วงสุดท้าย ถึงน่าน'}${bad?'<span class="bad">คาบช่วงที่ร่างกายง่วงง่าย พักให้ถี่ขึ้น</span>':''}</span></li>`;t=e+30;i++}
+ $('plan').innerHTML=out};
+const F=['s1','s2','s3','e3','e5','e10','r60','r90','r120'],prefs=store.get('nodoze-prefs');
+const d0=new Date();$('dep').value=String(d0.getHours()).padStart(2,'0')+':'+String(d0.getMinutes()).padStart(2,'0');
+if(prefs){prefs.on?.forEach(i=>{if($(i))$(i).checked=true});if(prefs.hrs)$('hrs').value=prefs.hrs;if(prefs.dep)$('dep').value=prefs.dep;if(prefs.dist)$('dist').value=prefs.dist;if(prefs.odo)$('odo').value=prefs.odo}
+$('setup').addEventListener('input',()=>{store.set('nodoze-prefs',{on:F.filter(i=>$(i).checked),hrs:$('hrs').value,dep:$('dep').value,dist:$('dist').value,odo:$('odo').value});showPlan()});
+showPlan();
+// กลับมาหลังหน้าโหลดใหม่: ต้องแตะก่อนเสียงจึงเล่นได้
+const old=store.get('nodoze-trip');
+if(old&&old.mode&&now()-Math.max(old.leg||0,old.until||0)<6*60*M){S=old;last=now();if(S.mode==='drive'){S.ask=0;S.next=now();gps();gapMsg='หน้านี้โหลดใหม่ แตะจอหนึ่งครั้งเพื่อให้เสียงกลับมา'}else{$('odoA').value=S.odo??'';$('odoB').value=S.odoB??'';kms()}}
+draw();
+document.addEventListener('pointerdown',()=>{if(gapMsg&&S?.mode==='drive'&&au.paused)play('chime');gapMsg=''});
+}</script></body></html>
