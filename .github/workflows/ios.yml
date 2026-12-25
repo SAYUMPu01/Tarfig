@@ -1,0 +1,39 @@
+name: Build iOS app
+on:
+  push: {branches: [ios-app]}
+  workflow_dispatch:
+permissions: {contents: read}
+jobs:
+  build:
+    runs-on: macos-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - name: Logic tests
+        run: swiftc ios/App/Trip.swift ios/Tests/main.swift -o /tmp/t && /tmp/t
+      - run: brew install xcodegen && cd ios && xcodegen
+      - name: Build IPA (unsigned)
+        run: |
+          cd ios
+          xcodebuild -project NoDoze.xcodeproj -scheme NoDoze -configuration Release -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath build CODE_SIGNING_ALLOWED=NO -quiet build
+          mkdir -p Payload && cp -R build/Build/Products/Release-iphoneos/NoDoze.app Payload/
+          plutil -p Payload/NoDoze.app/Info.plist
+          zip -qry NoDoze.ipa Payload
+      - uses: actions/upload-artifact@v4
+        with: {name: NoDoze-ipa, path: ios/NoDoze.ipa, if-no-files-found: error}
+      - name: Launch in simulator
+        run: |
+          cd ios
+          xcodebuild -project NoDoze.xcodeproj -scheme NoDoze -configuration Debug -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath build CODE_SIGNING_ALLOWED=NO -quiet build
+          ID=$(xcrun simctl list devices available -j | python3 -c "import json,sys;print([d['udid'] for v in json.load(sys.stdin)['devices'].values() for d in v if d['name'].startswith('iPhone')][0])")
+          xcrun simctl boot $ID && xcrun simctl bootstatus $ID
+          xcrun simctl install $ID build/Build/Products/Debug-iphonesimulator/NoDoze.app
+          xcrun simctl privacy $ID grant location com.sayumpu01.nodoze
+          xcrun simctl launch $ID com.sayumpu01.nodoze; sleep 6; xcrun simctl io $ID screenshot setup.png
+          xcrun simctl terminate $ID com.sayumpu01.nodoze
+          xcrun simctl location $ID start --speed=25 13.36,100.98 13.60,100.98 || true
+          xcrun simctl launch $ID com.sayumpu01.nodoze -demo; sleep 25; xcrun simctl io $ID screenshot drive.png
+          xcrun simctl spawn $ID launchctl list | grep com.sayumpu01.nodoze
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: screenshots, path: ios/*.png}

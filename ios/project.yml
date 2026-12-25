@@ -1,0 +1,25 @@
+name: NoDoze
+options: {bundleIdPrefix: com.sayumpu01, deploymentTarget: {iOS: "16.0"}}
+targets:
+  NoDoze:
+    type: application
+    platform: iOS
+    sources: [App]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.sayumpu01.nodoze
+        SWIFT_VERSION: "5.0"
+        TARGETED_DEVICE_FAMILY: "1"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        MARKETING_VERSION: "1.0"
+        CURRENT_PROJECT_VERSION: "1"
+    info:
+      path: App/Info.plist
+      properties:
+        CFBundleDisplayName: เพื่อนขับ
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        UILaunchScreen: {}
+        UIBackgroundModes: [audio, location]
+        NSLocationWhenInUseUsageDescription: ใช้วัดความเร็วและระยะทางระหว่างขับรถ ตำแหน่งไม่ถูกส่งออกจากเครื่อง
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait, UIInterfaceOrientationLandscapeLeft, UIInterfaceOrientationLandscapeRight]
